@@ -1,0 +1,50 @@
+# Diretórios de Build
+bin/
+obj/
+
+# Arquivos de Editor
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Arquivos de Usuário
+*.user
+*.userprefs
+*.suo
+*.sln.docstates
+
+# Diretório de Pacotes NuGet
+.nuget/packages/
+*.nupkg
+*.snupkg
+
+# Arquivos de Cache
+.cache/
+.vs/
+
+# Arquivos de Configuração Local
+appsettings.local.json
+appsettings.*.local.json
+
+# Logs
+*.log
+logs/
+
+# IDE Específicas
+.idea/
+*.iml
+*.iws
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos Temporários
+*.tmp
+*.bak
+
+# Diretório de Publicação
+publish/
+PublishProfiles/

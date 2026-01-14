@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  todoapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todoapi-app
+    ports:
+      - "5095:5095"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:5095
+    volumes:
+      - ./todo.db:/app/todo.db
+    restart: unless-stopped
+
+  # Optional: Add more services (database, cache, etc.)
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: todoapi-db
+  #   environment:
+  #     POSTGRES_USER: todouser
+  #     POSTGRES_PASSWORD: todopass
+  #     POSTGRES_DB: tododb
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #
+  # volumes:
+  #   postgres_data:

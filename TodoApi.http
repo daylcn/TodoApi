@@ -1,0 +1,107 @@
+@baseUrl = http://localhost:5095
+@userId = test-user-123
+
+### Create Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+X-User-Id: {{userId}}
+
+{
+  "title": "Study C#",
+  "description": "Learn LINQ and async/await patterns",
+  "priority": 2,
+  "dueDate": "2025-12-10T00:00:00Z"
+}
+
+### Create Task with High Priority
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+X-User-Id: {{userId}}
+
+{
+  "title": "Complete project documentation",
+  "description": "Write comprehensive README and API docs",
+  "priority": 3,
+  "dueDate": "2025-12-05T00:00:00Z"
+}
+
+### Create Task with Low Priority
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+X-User-Id: {{userId}}
+
+{
+  "title": "Organize code files",
+  "description": "Clean up project structure",
+  "priority": 1,
+  "dueDate": null
+}
+
+### Get All Tasks
+GET {{baseUrl}}/tasks?status=all&orderBy=createdAt&direction=desc&page=1&pageSize=10
+X-User-Id: {{userId}}
+
+### Get Pending Tasks
+GET {{baseUrl}}/tasks?status=pending&orderBy=priority&direction=desc&page=1&pageSize=10
+X-User-Id: {{userId}}
+
+### Get Completed Tasks
+GET {{baseUrl}}/tasks?status=completed&page=1&pageSize=10
+X-User-Id: {{userId}}
+
+### Get Tasks with Filter by Priority
+GET {{baseUrl}}/tasks?status=all&priority=2&orderBy=dueDate&direction=asc&page=1&pageSize=10
+X-User-Id: {{userId}}
+
+### Get Task by ID (replace ID with actual task ID)
+@taskId = 550e8400-e29b-41d4-a716-446655440000
+GET {{baseUrl}}/tasks/{{taskId}}
+X-User-Id: {{userId}}
+
+### Update Task (replace ID with actual task ID)
+PUT {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+X-User-Id: {{userId}}
+
+{
+  "title": "Study C# - Advanced Topics",
+  "description": "Focus on reflection and expression trees",
+  "priority": 3,
+  "dueDate": "2025-12-15T00:00:00Z"
+}
+
+### Complete Task (replace ID with actual task ID)
+PATCH {{baseUrl}}/tasks/{{taskId}}/complete
+X-User-Id: {{userId}}
+
+### Delete Task (replace ID with actual task ID)
+DELETE {{baseUrl}}/tasks/{{taskId}}
+X-User-Id: {{userId}}
+
+### Missing User ID Header (should fail with 400)
+GET {{baseUrl}}/tasks
+Content-Type: application/json
+
+### Invalid Priority (should fail with 400)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+X-User-Id: {{userId}}
+
+{
+  "title": "Invalid task",
+  "description": "This task has invalid priority",
+  "priority": 5,
+  "dueDate": null
+}
+
+### Invalid Title Too Short (should fail with 400)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+X-User-Id: {{userId}}
+
+{
+  "title": "AB",
+  "description": null,
+  "priority": 1,
+  "dueDate": null
+}
